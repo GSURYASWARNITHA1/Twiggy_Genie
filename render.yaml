@@ -11,7 +11,7 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: GEMINI_API_KEY
