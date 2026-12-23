@@ -3,6 +3,7 @@ services:
   - type: web
     name: twiggy-genie-api
     plan: free
+    region: ohio
     env: python
     buildCommand: pip install -r requirements.txt && python scripts/seed_db.py
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
@@ -22,6 +23,7 @@ services:
   - type: web
     name: twiggy-genie-mcp
     plan: free
+    region: ohio
     env: python
     buildCommand: pip install -r requirements.txt
     startCommand: python -m mcp_server.server
