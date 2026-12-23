@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — AI Food Ordering Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">TG</div>
+      <div>
+        <h1>Twiggy Genie</h1>
+        <p>Safe, MCP-Powered AI Food Ordering</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="userBadge" class="badge">Not signed in</span>
+      <button id="authBtn" class="btn btn-outline">Sign In</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Chat + Dish Cards -->
+    <section class="chat-panel">
+      <div class="quick-chips">
+        <button class="chip" data-prompt="order something spicy under 300 in Bengaluru, no peanuts, I am vegetarian">Spicy Veg &lt; ₹300</button>
+        <button class="chip" data-prompt="get me a light jain lunch in Mumbai">Jain Lunch (Mumbai)</button>
+        <button class="chip" data-prompt="something nice">Test Clarification</button>
+        <button class="chip" data-prompt="order 10 paneer biryanis for the office">Bulk Order Trap (&gt;₹2000)</button>
+      </div>
+
+      <div id="messages" class="messages">
+        <div class="msg assistant">
+          <strong>Genie</strong>
+          <p>Hi! I'm Twiggy Genie. Tell me your city, cravings, dietary preference, allergens, or budget. I enforce all safety rules on the backend and always ask for confirmation before placing an order.</p>
+        </div>
+      </div>
+
+      <div id="toolBar" class="tool-bar" hidden></div>
+
+      <div id="cardsArea" class="cards-area"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Ask Genie (e.g. 'veg dinner without dairy under 350 in Bengaluru')..." autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </section>
+
+    <!-- Right: Live Cart & Profile -->
+    <aside class="side-panel">
+      <div class="panel-card">
+        <h3>Your Dietary Profile</h3>
+        <div class="profile-grid">
+          <label>Diet
+            <select id="profDiet">
+              <option value="veg">Vegetarian</option>
+              <option value="jain">Jain</option>
+              <option value="egg">Eggetarian</option>
+              <option value="nonveg">Non-Veg</option>
+            </select>
+          </label>
+          <label>City
+            <select id="profCity">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </label>
+        </div>
+        <label class="mt8">Allergens (comma-separated)
+          <input id="profAllergens" type="text" placeholder="e.g. peanut, shellfish, dairy" />
+        </label>
+        <button id="saveProfileBtn" class="btn btn-outline full mt8">Save Profile</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="row-between">
+          <h3>Live Cart</h3>
+          <button id="clearCartBtn" class="btn-link">Clear</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+          <p class="muted">Your cart is empty.</p>
+        </div>
+        <div class="cart-totals">
+          <div class="row-between"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+          <div class="row-between"><span>Delivery</span><span id="cartDelivery">₹0</span></div>
+          <div class="row-between total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+        </div>
+        <label class="mt8">Delivery Address
+          <input id="deliveryAddr" type="text" placeholder="Enter your delivery address" />
+        </label>
+        <button id="checkoutBtn" class="btn btn-primary full mt8">Prepare Checkout</button>
+        <div id="checkoutBox" class="checkout-box" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal" hidden>
+    <div class="modal-content">
+      <h2 id="authTitle">Sign In to Twiggy Genie</h2>
+      <form id="authForm">
+        <label id="nameLabel" hidden>Name
+          <input id="authName" type="text" placeholder="Your name" />
+        </label>
+        <label>Email
+          <input id="authEmail" type="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input id="authPass" type="password" required minlength="6" placeholder="Min 6 characters" />
+        </label>
+        <p id="authError" class="error-text" hidden></p>
+        <button type="submit" class="btn btn-primary full mt8" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div class="row-between mt8">
+        <button id="toggleAuthMode" class="btn-link">Need an account? Register</button>
+        <button id="closeAuthModal" class="btn-link">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

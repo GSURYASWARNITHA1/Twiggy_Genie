@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    env: python
+    buildCommand: pip install -r requirements.txt && python scripts/seed_db.py
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MCP_SERVER_URL
+        sync: false
+
+  - type: web
+    name: twiggy-genie-mcp
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m mcp_server.server
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MCP_SERVER_HOST
+        value: 0.0.0.0
+      - key: MCP_SERVER_PORT
+        value: 8001
+      - key: JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
